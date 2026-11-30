@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="01-brand/banner.png" alt="Optix Media Marketing — Built to scale your brand" width="100%">
+<img src="01-brand/optix-banner.png" alt="Optix Media Marketing — Built to scale your brand" width="100%">
 
 <br><br>
 

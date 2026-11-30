@@ -1,6 +1,6 @@
 # Optix Media — Brand Identity
 
-<img src="banner.png" alt="Optix Media Marketing" width="100%">
+<img src="optix-banner.png" alt="Optix Media Marketing" width="100%">
 
 ## Logo
 
