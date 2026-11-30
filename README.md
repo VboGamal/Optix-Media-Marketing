@@ -43,7 +43,7 @@ Our work follows one client workflow: **Discovery → Research → Execution →
 | **Typefaces** | **Gagalin** for headlines, **Poppins** for body text, **Brick Sans** for the **X** in the wordmark |
 | **Look** | Minimalist and modern, generous white space, high-contrast text |
 
-Full details: [`brand/BRAND.md`](01-brand/BRAND.md). Guidelines by our team: [Design (Sarah)](01-brand/guidelines/Optix_Media_Design_Guidelines_Sara.pdf) · [Content (Hana)](01-brand/guidelines/Optix_Media_Content_Guidelines_Hana.pdf).
+Full details: [`01-brand/BRAND.md`](01-brand/BRAND.md). Guidelines by our team: [Design (Sarah)](01-brand/guidelines/Optix_Media_Design_Guidelines_Sara.pdf) · [Content (Hana)](01-brand/guidelines/Optix_Media_Content_Guidelines_Hana.pdf).
 
 ## The team
 
