@@ -25,6 +25,7 @@ Our work follows one client workflow: **Discovery → Research → Execution →
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Optix_Media_Marketing-0a0a0a?style=for-the-badge&logo=linkedin&logoColor=00bf63&labelColor=0a0a0a&color=00bf63)](https://www.linkedin.com/company/optix-media-marketing)
 [![Facebook](https://img.shields.io/badge/Facebook-Optix_Media-0a0a0a?style=for-the-badge&logo=facebook&logoColor=00bf63&labelColor=0a0a0a&color=00bf63)](https://www.facebook.com/share/1FPUVaW2dt/)
 [![Instagram](https://img.shields.io/badge/Instagram-@optix.marketing-0a0a0a?style=for-the-badge&logo=instagram&logoColor=00bf63&labelColor=0a0a0a&color=00bf63)](https://www.instagram.com/optix.marketing)
+[![Website](https://img.shields.io/badge/Website-optix--media.github.io-0a0a0a?style=for-the-badge&logo=googlechrome&logoColor=00bf63&labelColor=0a0a0a&color=00bf63)](https://optix-media.github.io)
 [![Email](https://img.shields.io/badge/Email-info.optixmedia@gmail.com-0a0a0a?style=for-the-badge&logo=gmail&logoColor=00bf63&labelColor=0a0a0a&color=00bf63)](mailto:info.optixmedia@gmail.com)
 
 </div>
@@ -45,6 +46,7 @@ Our work follows one client workflow: **Discovery → Research → Execution →
 | [`02-strategy-and-analysis/`](02-strategy-and-analysis) | Business Model Canvas, SWOT, SMART objectives, buyer personas, strategy & content calendar |
 | [`03-content/`](03-content) | Launch awareness posts, templates, team posts, social covers, latest posts |
 | [`04-client-proposals/`](04-client-proposals) | Proposals prepared for prospective clients |
+| [`05-presentation/`](05-presentation) | Final project presentation (PDF) and our website link |
 
 ## Brand identity
 
@@ -70,7 +72,7 @@ Full details: [`01-brand/BRAND.md`](01-brand/BRAND.md). Guidelines by our team: 
 | 6 | Inbound inquiries | DMs and consultation requests via WhatsApp / contact form | Content calendar |
 | 7 | Lead magnet downloads | 2027 Marketing Strategy Checklist (PDF) | Content calendar |
 
-**Result so far:** our paid awareness campaign on Meta Ads Manager reached **13,000** people.
+**Result so far:** our paid awareness campaign on Meta Ads Manager reached **14,219** people.
 
 ## Work plan
 
