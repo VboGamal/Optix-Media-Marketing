@@ -1,0 +1,28 @@
+# Social posts (automated weekly pipeline)
+
+Each week Claude researches what changed on social media and what small businesses and startups in Egypt care about, writes the ideas and Arabic captions, designs the posts in Optix identity, and drops them here.
+
+| Step | Who | Where |
+| :-- | :-- | :-- |
+| Research, captions, poster design | Claude (weekly scheduled task) | this folder |
+| Queue with status | Claude writes rows | Google Sheet "Optix Content Queue" |
+| Approve or edit | Ahmad | the sheet, `status` column |
+| Publish at 8 PM Cairo, Sun to Thu | Meta Muse (daily recurring task) | Facebook and Instagram |
+
+## Folder layout
+
+```
+06-social-posts/
+  engine/            renderer (HTML template, Tajawal font, logos)
+  YYYY-MM-DD_week/   one folder per week (Sunday date)
+    posts.json       ideas, poster text and captions
+    *.png            1080 x 1350 posters, linked from the sheet
+```
+
+## Render posters locally
+
+```bash
+python3 engine/render.py 2026-12-20_week/posts.json 2026-12-20_week
+```
+
+Themes rotate between `dark`, `green` and `light`. In poster text, `**word**` highlights a word in the brand style.
