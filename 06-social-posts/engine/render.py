@@ -7,7 +7,13 @@ posts.json is a list of objects:
   {
     "id": "2026-12-20-reels",             # file name (no extension)
     "theme": "dark" | "light" | "green",  # rotate through the week
-    "layout": "stack" | "bands",          # optional. default: bands for light, stack otherwise
+    "layout": "stack" | "bands" | "giant" | "split" | "versus" | "chat" | "note",
+                                          # optional. default: bands for light, stack otherwise.
+                                          # giant: + "giant": "15" (huge number/word behind the hero)
+                                          # versus: + "versus": {"bad": "...", "good": "..."}
+                                          # chat: + "chat": [{"from": "them"|"us", "text": "..."}]
+                                          # note: points on a taped paper note; split: two-colour torn split
+    "html": "<div style=...>",            # optional extra absolute-positioned elements for a one-off design
     "kicker": "تريند الأسبوع",             # small label, top right
     "lines": ["الريلز", "لسه **بتكسب**؟"],  # headline, one entry per line (2-3 lines, 1-3 words each)
     "headline": "...",                    # fallback when "lines" is missing (split automatically)
@@ -143,7 +149,62 @@ def build(p):
         info = f'<p class="body" style="color: {t["fg"]}">{fmt(p["body"], lambda s: s)}</p>'
     else:
         info = ""
-    parts.append(f'<div class="col">{head}{info}</div>')
+    col_style, below = "", ""
+    hero_at = None  # (left, top) override for the hero
+    cta_t = t
+
+    if layout == "giant" and p.get("giant"):
+        gc = {"dark": G, "green": K, "light": K}[theme]
+        gtxt = fmt(p["giant"], lambda s: s)
+        parts.append(f'<div class="giant" style="color: {gc}"><span>{gtxt}</span></div>')
+        col_style = "top: 660px"
+        head = head.replace('class="stack"', 'class="stack small"')
+        hero_at = (56, 215)
+        p = dict(p, hero_h=min(p.get("hero_h", 440), 440))
+
+    elif layout == "split":
+        y = 720
+        bt = {"dark": "green", "green": "dark", "light": "dark"}[theme]
+        b = THEMES[bt]
+        parts.append(f'<div class="splitbg" style="top: {y}px; background: {b["bg"]}">{torn(1080, 60, b["bg"], seed + 5, "t", 14)}</div>')
+        if info:
+            info = info.replace(f'color: {t["fg"]}', f'color: {b["fg"]}')
+            nb, nf = t["num"][1], t["num"][0]
+            info = info.replace(f'background: {nb}; color: {nf}', f'background: {b["num"][1]}; color: {b["num"][0]}')
+            below = f'<div class="col" style="top: {y + 90}px">{info}</div>'
+            info = ""
+        cta_t = b
+        hero_at = (40, None)  # centred on the seam below
+
+    elif layout == "versus" and p.get("versus"):
+        v = p["versus"]
+        badbg, badfg = (W, K) if theme != "light" else ("#e6e6e6", K)
+        goodbg, goodfg = (G, K) if theme != "green" else (K, W)
+        card = lambda lbl, txt, bg, fg, ic, rot, sd: (
+            f'<div class="vcard" style="transform: rotate({rot}deg)">{torn(430, 330, bg, sd, "tblr")}'
+            f'<span class="vlbl" style="color: {fg}">{ic} {lbl}</span><span class="vtxt" style="color: {fg}">{fmt(txt, lambda s: s)}</span></div>')
+        info = (f'<div class="versus">{card("بدل", v.get("bad", ""), badbg, badfg, "✕", -3, seed + 7)}'
+                f'{card("اعمل", v.get("good", ""), goodbg, goodfg, "✓", 3, seed + 8)}</div>')
+        p = dict(p, hero=None)
+
+    elif layout == "chat" and p.get("chat"):
+        us_bg, us_fg = {"dark": (G, K), "green": (K, W), "light": (G, K)}[theme]
+        th_bg, th_fg = {"dark": (W, K), "green": (W, K), "light": ("#ececec", K)}[theme]
+        bub = "".join(
+            f'<div class="bub {"us" if m.get("from") == "us" else "them"}" style="background: {us_bg if m.get("from") == "us" else th_bg}; '
+            f'color: {us_fg if m.get("from") == "us" else th_fg}">{fmt(m.get("text", ""), lambda s: s)}</div>'
+            for m in p["chat"][:4])
+        info = f'<div class="chat">{bub}</div>'
+
+    elif layout == "note" and pts:
+        nbg, nfg = (W, K) if theme != "light" else (G, K)
+        rows = "".join(f'<div class="nrow"><span class="chk" style="border-color: {nfg}">✓</span><span>{fmt(x, lambda s: s)}</span></div>' for x in pts)
+        info = (f'<div class="note" style="color: {nfg}">{torn(620, 100 + 92 * len(pts), nbg, seed + 9, "tblr")}{rows}'
+                f'{tape("top: -22px; right: 240px", -6, 140, "rgba(255,255,255,.6)" if theme == "light" else "rgba(10,10,10,.16)")}</div>')
+
+    parts.append(f'<div class="col" style="{col_style}">{head}{info}</div>{below}')
+    if p.get("html"):
+        parts.append(p["html"])  # bespoke elements for a one-off layout (absolute positioned)
 
     # hero
     hero = p.get("hero")
@@ -154,6 +215,10 @@ def build(p):
         if hw > 430:
             hw, hh = 430, round(430 * hh0 / hw0)
         bottom = -40 if p.get("hero_bleed") else (PV + 110 if hh < 560 else 40)
+        if hero_at and hero_at[1] is not None:
+            bottom = H - hero_at[1] - hh
+        elif hero_at:
+            bottom = H - 720 - hh // 2
         cls = "hero outline" if t["outline"] else "hero"
         parts.append(f'<img class="{cls}" src="assets/heroes/{hero}" style="left: 40px; bottom: {bottom}px; width: {hw}px; height: {hh}px; transform: rotate({-5 if seed % 2 else 5}deg)">')
         top = H - bottom - hh
@@ -170,9 +235,9 @@ def build(p):
                 f'{tape("top: -20px; left: 70px", -10, 100, "rgba(255,255,255,.6)" if theme != "light" else "rgba(10,10,10,.16)")}</div>')
 
     # CTA
-    pb, pf = t["pill"]
-    cta = fmt(p.get("cta", ""), lambda s: f'<span style="color: {t["cacc"]}">{s}</span>')
-    ab, ac, af = t["arrow"]
+    pb, pf = cta_t["pill"]
+    cta = fmt(p.get("cta", ""), lambda s: f'<span style="color: {cta_t["cacc"]}">{s}</span>')
+    ab, ac, af = cta_t["arrow"]
     parts.append(f'<div class="cta"><span class="pillcta" style="background: {pb}; color: {pf}">{cta}</span>'
                  f'<span class="circ" style="border-color: {ab}; background: {af}">{ARROW.format(c=ac)}</span></div>')
 
@@ -218,6 +283,21 @@ body{font-family:T,sans-serif;position:relative;background-color:{{bg}};
 .sticker{position:absolute;z-index:6;width:250px;height:150px;display:flex;align-items:center;justify-content:center;gap:14px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
 .sbig{position:relative;font-weight:700;font-size:72px;line-height:1}
 .ssmall{position:relative;font-weight:800;font-size:30px;line-height:1.1}
+.stack.small{font-size:104px}
+.giant{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:P,T,sans-serif;font-weight:700;font-size:400px;line-height:1;letter-spacing:-12px;z-index:1;white-space:nowrap;direction:ltr}
+.splitbg{position:absolute;left:0;right:0;bottom:0;z-index:0}
+.splitbg .torn{position:absolute;top:-58px;left:0;width:100%;height:60px;inset:auto}
+.versus{display:flex;gap:40px;margin-top:8px}
+.vcard{position:relative;width:430px;height:330px;padding:44px 40px;display:flex;flex-direction:column;gap:18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+.vlbl{position:relative;font-weight:800;font-size:32px;opacity:.7}
+.vtxt{position:relative;font-weight:800;font-size:44px;line-height:1.3}
+.chat{display:flex;flex-direction:column;gap:18px;width:820px}
+.bub{max-width:640px;padding:24px 32px;border-radius:32px;font-weight:700;font-size:36px;line-height:1.4;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.bub.us{align-self:flex-start;border-bottom-right-radius:8px}
+.bub.them{align-self:flex-end;border-bottom-left-radius:8px}
+.note{position:relative;width:620px;padding:52px 48px;display:flex;flex-direction:column;gap:22px;transform:rotate(-2deg);filter:drop-shadow(0 12px 20px rgba(0,0,0,.3))}
+.nrow{position:relative;display:flex;align-items:flex-start;gap:20px;font-weight:800;font-size:38px;line-height:1.35}
+.chk{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:4px solid;border-radius:50%;font-size:28px;margin-top:2px}
 .cta{position:absolute;right:72px;bottom:96px;display:flex;align-items:center;gap:16px;z-index:5}
 .pillcta{display:inline-block;font-weight:700;font-size:32px;line-height:1;border-radius:999px;padding:28px 40px;white-space:nowrap}
 .circ{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border:3px solid;border-radius:50%}
@@ -229,6 +309,15 @@ document.fonts.ready.then(() => {
   document.querySelectorAll('.stack').forEach(h => {
     let fs = 136;
     while (fs > 64 && [...h.querySelectorAll('.line')].some(l => l.scrollWidth > 936)) { fs -= 4; h.style.fontSize = fs + 'px'; }
+  });
+  document.querySelectorAll('.giant').forEach(g => {
+    let fs = 400;
+    const sp = g.querySelector('span');
+    while (fs > 160 && sp.offsetWidth > 1000) { fs -= 10; g.style.fontSize = fs + 'px'; }
+  });
+  document.querySelectorAll('.stack.small').forEach(h => {
+    let fs = 104;
+    while (fs > 56 && [...h.querySelectorAll('.line')].some(l => l.scrollWidth > 936)) { fs -= 4; h.style.fontSize = fs + 'px'; }
   });
   document.querySelectorAll('.band .fit').forEach(b => {
     let fs = 96;
