@@ -25,8 +25,9 @@ Goal: every post looks new, so followers never get used to one fixed look, but e
 5. Record the pin URL in the post's `inspiration` field and in the sheet notes.
 
 ## 3. Always Optix
-- Colors: #00bf63, #0a0a0a, #ffffff and their opacity tints only. Green text never sits on white
-  (on white, green is a fill under black text).
+- Colors: #00bf63, #0a0a0a, #ffffff and their opacity tints, plus Optix navy #1d2588 (`theme: "navy"`)
+  to break the pattern now and then (about one post a week). Green text never sits on white
+  (on white, green is a fill under black text). On navy, text is white and the accent is green.
 - Fonts: Tajawal (Arabic) and Poppins (numbers and Latin) by default. To break the pattern you may use the
   reference's own font (Ahmad, 19 Dec 2026), or the closest free one (Google Fonts, OFL) when it is paid or
   unknown. Put the .ttf and its license in `engine/assets/fonts/` and set `font_head` / `font_latin` in

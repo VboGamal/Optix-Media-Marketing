@@ -6,7 +6,7 @@ Usage:  python3 render.py posts.json OUT_DIR
 posts.json is a list of objects:
   {
     "id": "2026-12-20-reels",             # file name (no extension)
-    "theme": "dark" | "light" | "green",  # rotate through the week
+    "theme": "dark" | "light" | "green" | "navy",  # rotate; navy now and then to break the pattern
     "layout": "stack" | "bands" | "giant" | "split" | "versus" | "chat" | "note",
                                           # optional. default: bands for light, stack otherwise.
                                           # giant: + "giant": "15" (huge number/word behind the hero)
@@ -39,8 +39,9 @@ import html, json, os, random, re, shutil, struct, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 G, K, W = "#00bf63", "#0a0a0a", "#ffffff"
+N = "#1d2588"  # Optix navy blue, used now and then to break the pattern (from the published posts)
 H, M, PV = 1350, 72, 96
-LOGOS = {"dark": "logo-dark.png", "light": "logo-light.png", "green": "logo-black.png"}
+LOGOS = {"dark": "logo-dark.png", "navy": "logo-dark.png", "light": "logo-light.png", "green": "logo-black.png"}
 
 
 def span(n): return n * 56 + (n - 1) * 24
@@ -99,6 +100,7 @@ ARROW = '<svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="{c}
 THEMES = {
     #        bg  text  kicker            pts number   cta pill   cta accent arrow(border, arrow, fill)  doodles
     "dark":  dict(bg=K, fg=W, kick="pill", num=(K, G), pill=(G, K), cacc=K, arrow=(G, G, "transparent"), dots="rgba(255,255,255,.07)", spark=(W, G), outline=True),
+    "navy":  dict(bg=N, fg=W, kick="pill", num=(N, G), pill=(G, K), cacc=N, arrow=(G, G, "transparent"), dots="rgba(255,255,255,.08)", spark=(W, G), outline=True),
     "green": dict(bg=G, fg=K, kick="bar", num=(G, K), pill=(K, W), cacc=G, arrow=(K, W, K), dots="rgba(10,10,10,.09)", spark=(W, K), outline=False),
     "light": dict(bg=W, fg=K, kick="bar", num=(K, G), pill=(K, W), cacc=G, arrow=(K, K, "transparent"), dots="rgba(10,10,10,.07)", spark=(K, G), outline=False),
 }
@@ -107,7 +109,7 @@ THEMES = {
 def accent_for(theme, where="stack"):
     if where == "band1":
         return lambda t: f'<span class="hl" style="background: {K}; color: {G}">{t}</span>'
-    if where == "band2" or theme == "dark":
+    if where == "band2" or theme in ("dark", "navy"):
         return lambda t: f'<span style="color: {G}">{t}</span>'
     if theme == "green":
         return lambda t: f'<span class="hl" style="background: {W}; color: {K}">{t}</span>'
@@ -167,7 +169,7 @@ def build(p):
     cta_t = t
 
     if layout == "giant" and p.get("giant"):
-        gc = {"dark": G, "green": K, "light": K}[theme]
+        gc = {"dark": G, "navy": G, "green": K, "light": K}[theme]
         gtxt = fmt(p["giant"], lambda s: s)
         parts.append(f'<div class="giant" style="color: {gc}"><span>{gtxt}</span></div>')
         col_style = "top: 660px"
@@ -177,7 +179,7 @@ def build(p):
 
     elif layout == "split":
         y = 720
-        bt = {"dark": "green", "green": "dark", "light": "dark"}[theme]
+        bt = {"dark": "green", "navy": "green", "green": "navy", "light": "navy"}[theme]
         b = THEMES[bt]
         parts.append(f'<div class="splitbg" style="top: {y}px; background: {b["bg"]}">{torn(1080, 60, b["bg"], seed + 5, "t", 14)}</div>')
         if info:
@@ -201,8 +203,8 @@ def build(p):
         p = dict(p, hero=None)
 
     elif layout == "chat" and p.get("chat"):
-        us_bg, us_fg = {"dark": (G, K), "green": (K, W), "light": (G, K)}[theme]
-        th_bg, th_fg = {"dark": (W, K), "green": (W, K), "light": ("#ececec", K)}[theme]
+        us_bg, us_fg = {"dark": (G, K), "navy": (G, K), "green": (K, W), "light": (G, K)}[theme]
+        th_bg, th_fg = {"dark": (W, K), "navy": (W, K), "green": (W, K), "light": ("#ececec", K)}[theme]
         bub = "".join(
             f'<div class="bub {"us" if m.get("from") == "us" else "them"}" style="background: {us_bg if m.get("from") == "us" else th_bg}; '
             f'color: {us_fg if m.get("from") == "us" else th_fg}">{fmt(m.get("text", ""), lambda s: s)}</div>'
