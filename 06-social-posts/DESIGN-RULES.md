@@ -17,15 +17,21 @@ Goal: every post looks new, so followers never get used to one fixed look, but e
    "creative social media poster"). Use the built-in browser on Ahmad's computer when it is signed in;
    otherwise find pin URLs with web search (`site:pinterest.com social media post designs`) and open single pins.
    If Pinterest is unreachable, use Behance, Figma Community or Canva templates instead.
-2. Pick one poster per post whose layout fits that post's idea.
-3. Copy only the composition and the visual trick (grid, scale contrast, split, cards, chat, cut-out, etc.).
+2. Pick one strong poster per post whose layout fits that post's idea.
+3. Analyze it before building: what grabs the eye first, the grid and scale contrast, how text and image
+   interact, the font character, and the reading path. Write this in one line in the post's `notes`.
+4. Copy only the composition and the visual trick (grid, scale contrast, split, cards, chat, cut-out, etc.).
    Never copy the pin's photos, illustrations, logos, brand names or exact artwork.
-4. Record the pin URL in the post's `inspiration` field and in the sheet notes.
+5. Record the pin URL in the post's `inspiration` field and in the sheet notes.
 
 ## 3. Always Optix
 - Colors: #00bf63, #0a0a0a, #ffffff and their opacity tints only. Green text never sits on white
   (on white, green is a fill under black text).
-- Fonts: Tajawal (Arabic), Poppins (numbers and Latin). Logo top-left at 64px high.
+- Fonts: Tajawal (Arabic) and Poppins (numbers and Latin) by default. To break the pattern you may use the
+  reference's own font (Ahmad, 19 Dec 2026), or the closest free one (Google Fonts, OFL) when it is paid or
+  unknown. Put the .ttf and its license in `engine/assets/fonts/` and set `font_head` / `font_latin` in
+  posts.json. Arabic text needs a font with Arabic glyphs (e.g. Lalezar). Max one extra font per post.
+- Logo top-left at 64px high.
 - One accent word per post, one eye-hook (an odd-one-out element), clear reading path:
   kicker → headline → visual → CTA.
 
@@ -36,5 +42,10 @@ Goal: every post looks new, so followers never get used to one fixed look, but e
   customer messages or comments → `chat`; steps or checklists → `note`; a turn or contrast → `split`.
 - CTAs ask for a send, a save, or "اكتب صفحتي في الكومنتات".
 
-## 5. Before pushing
+## 5. What matters most (Ahmad)
+Every post must be: **strong** (stops the scroll), **on-brand** (clearly Optix), **delivers one clear message**,
+and **purposeful** (useful to a business owner, with a CTA that fits). If a reference looks great but
+can't carry the message, pick another one.
+
+## 6. Before pushing
 Open every PNG and check: no cut or overlapping text, logo visible, 1080×1350, layout not repeated, pin recorded.

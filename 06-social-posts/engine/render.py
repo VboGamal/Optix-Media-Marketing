@@ -23,13 +23,16 @@ posts.json is a list of objects:
     "hero": "megaphone.png",              # cutout in engine/assets/heroes/ (transparent PNG)
     "hero_h": 600,                        # optional hero height in px
     "hero_bleed": false,                  # optional: let the hero run off the bottom edge
-    "sticker": {"big": "15", "small": "دقيقة"}  # optional torn-paper sticker on the hero
+    "sticker": {"big": "15", "small": "دقيقة"},  # optional torn-paper sticker on the hero
+    "font_head": "Lalezar-Regular.ttf",   # optional: headline font taken from the reference (engine/assets/fonts/)
+    "font_latin": "BebasNeue-Regular.ttf",# optional: numbers/Latin font taken from the reference
+    "inspiration": "https://www.pinterest.com/pin/..."  # reference the layout was rebuilt from
   }
 Text markup: **x** = accent word (one per post), [[x]] = English/Latin run (kept LTR).
 Output: OUT_DIR/<id>.png at 1080x1350.
 
 Design rules (see 01-brand and the post template spec): Optix colors only (#00bf63 / #0a0a0a / #ffffff),
-Tajawal for Arabic, Poppins for numbers and Latin, stacked bold headline with one accent,
+Tajawal for Arabic, Poppins for numbers and Latin (or the reference's own font via font_head/font_latin), stacked bold headline with one accent,
 one big black-and-white or black-and-green cutout hero, torn paper, tape and a few doodles.
 """
 import html, json, os, random, re, shutil, struct, subprocess, sys, tempfile
@@ -118,6 +121,16 @@ def build(p):
     seed = sum(map(ord, p["id"]))
     lines = p.get("lines") or auto_lines(p.get("headline", ""))
     parts = []
+
+    # optional reference fonts (files in engine/assets/fonts/): "font_head" for the headline,
+    # giant word and bands; "font_latin" for numbers and Latin runs
+    css = []
+    for key, fam, sel in (("font_head", "FH", ".stack,.giant,.band"), ("font_latin", "FL", ".en,.n,.sbig,.giant")):
+        if p.get(key):
+            css.append(f"@font-face{{font-family:{fam};src:url(assets/fonts/{p[key]})}}"
+                       f"{sel}{{font-family:{fam},T,sans-serif !important}}")
+    if css:
+        parts.append("<style>" + "".join(css) + "</style>")
 
     # header
     if t["kick"] == "pill":
