@@ -26,3 +26,5 @@ python3 engine/render.py 2026-12-20_week/posts.json 2026-12-20_week
 ```
 
 Themes rotate between `dark`, `green` and `light`. In poster text, `**word**` highlights a word in the brand style.
+
+Posters use the collage template (since Dec 19, 2026): stacked bold headline (`lines`, one accent word), one big cutout hero from `engine/assets/heroes/` (`hero`, optional `hero_h`, `hero_bleed`, `sticker`), torn paper, tape and doodles, in Optix colors only. Pick the hero that fits the idea; if none fits, add a new black-and-white or black-and-green cutout (transparent PNG) to `engine/assets/heroes/` in the same style. All fields are documented at the top of `engine/render.py`.
