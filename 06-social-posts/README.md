@@ -34,9 +34,12 @@ Every poster gets a new composition (since Dec 19, 2026): see `DESIGN-RULES.md`.
 ## Carousels (Instagram + TikTok)
 
 ```bash
-python3 engine/carousel.py 2026-12-20_week/carousels/2026-12-25-bekam.json 2026-12-20_week/carousels
+python3 engine/carousel.py 2026-12-27_week/carousels/2026-12-28-bekam.json 2026-12-27_week/carousels
 ```
 
 One JSON per carousel (slide types `cover`, `step`, `cta`; fields documented at the top of `engine/carousel.py`).
 Every slide is rendered twice: `ig/` at 1080×1350 and `tiktok/` at 1080×1920 (photo mode, with the caption and
 button areas kept clear). Captions for both platforms live in the JSON and in `CAPTIONS.md` next to it.
+
+In the content sheet a carousel is one row: column I holds all the `ig/` links, one per line in slide order, and Muse
+publishes them as one post (rule 5 in the `Muse Rules` tab). TikTok is posted by hand from `tiktok/`.
