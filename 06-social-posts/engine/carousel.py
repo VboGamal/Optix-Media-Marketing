@@ -144,7 +144,7 @@ def build(slide, i, total, size, bridge):
         body.append(f'<div class="visbox{side}">{visual(slide.get("visual"), theme)}</div>')
     elif typ == "step":
         if slide.get("num"):
-            body.append(f'<div class="bignum" style="color:{t["acc"] if theme != "light" else K}">{html.escape(slide["num"])}</div>')
+            body.append(f'<div class="bignum" style="color:{t["acc"] if theme in ("dark", "navy") else K}">{html.escape(slide["num"])}</div>')
         body.append(f'<h2 class="title" style="color:{t["fg"]}">{fmt(slide.get("title"), theme)}</h2>')
         if slide.get("formula"):
             fb = {"dark": W, "navy": W, "light": K, "green": K}[theme]
