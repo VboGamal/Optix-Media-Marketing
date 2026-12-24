@@ -17,9 +17,10 @@ def world(s,c=(1,1,1)): bg.inputs[0].default_value=(*c,1); bg.inputs[1].default_
 def lin(h):
     h=h.lstrip('#'); v=[int(h[i:i+2],16)/255 for i in (0,2,4)]
     return tuple(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in v)
-def mat(col=None,rough=.5,img=None,alpha=False,metal=0,trans=None,sheen=0):
+def mat(col=None,rough=.5,img=None,alpha=False,metal=0,spec=None):
     m=bpy.data.materials.new('m'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']
     b.inputs['Roughness'].default_value=rough; b.inputs['Metallic'].default_value=metal
+    if spec is not None: b.inputs['Specular IOR Level'].default_value=spec
     if col: b.inputs['Base Color'].default_value=(*lin(col),1)
     if img:
         t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(img); t.interpolation='Cubic'
@@ -80,8 +81,8 @@ def pinshape(r=1,hole=.42,tip=2.1):
 
 if which=='s1':
     world(.55); 
-    quad([(-5.4,-6.75,0),(5.4,-6.75,0),(5.4,6.75,0),(-5.4,6.75,0)],mat(img=WORK+'/s1.png',rough=.9))
-    quad([(-30,-30,-.02),(30,-30,-.02),(30,30,-.02),(-30,30,-.02)],mat('#1b2ce0',.9))
+    quad([(-5.4,-6.75,0),(5.4,-6.75,0),(5.4,6.75,0),(-5.4,6.75,0)],mat(img=WORK+'/s1.png',rough=.9,spec=0))
+    quad([(-30,-30,-.02),(30,-30,-.02),(30,30,-.02),(-30,30,-.02)],mat('#1a2180',.9,spec=0))
     h=15; cam((0,0,h),(0,0,0),lens=30*h/13.5)
     e=bpy.data.objects.new('E',None); C.objects.link(e)
     body=box(2.1,5.0,1.25,mat('#fbfbfb',.75),bev=.28,seg=8)
@@ -91,7 +92,7 @@ if which=='s1':
     for o in(body,sl,x,st1,st2): o.parent=e
     e.location=(-3.55,-.05,1.12); e.rotation_euler=(math.radians(0),math.radians(24),math.radians(-7))
     r=random.Random(5)
-    cm=[mat('#ffffff',.9),mat('#c9d0ff',.9),mat(G,.8)]
+    cm=[mat('#ffffff',.9),mat('#cfd3ee',.9),mat(G,.8)]
     for i in range(70):
         x=-2.6+abs(r.gauss(0,1.0)); y=r.choice([r.uniform(-2.6,-1.9),r.uniform(1.8,2.6),r.gauss(-2.2,.3)]) if r.random()<.8 else r.uniform(-2,2)
         s=r.uniform(.04,.11)
@@ -100,7 +101,7 @@ if which=='s1':
 
 if which=='s2':
     world(.75)
-    quad([(-900,-60,0),(900,-60,0),(900,2500,0),(-900,2500,0)],mat('#ffc400',.95))
+    quad([(-900,-60,0),(900,-60,0),(900,2500,0),(-900,2500,0)],mat('#dcdedd',.95))
     n=6; tex=mat(img=WORK+'/s2.png',rough=.55); pw,ph=1.86,2.33
     pts=[]; d=Vector((-1,-.72)).normalized(); perp=Vector((-d.y,d.x))
     half=pw*math.cos(math.radians(23)); off=pw*math.sin(math.radians(23))
@@ -121,7 +122,7 @@ if which=='s2':
 
 if which=='s3':
     world(.62)
-    red=mat('#e8101c',.7); quad([(-30,0,-30),(30,0,-30),(30,0,30),(-30,0,30)],red)
+    red=mat('#121212',.8,spec=0); quad([(-30,0,-30),(30,0,-30),(30,0,30),(-30,0,30)],red)
     wh=mat('#f7f7f7',.35)
     BW,BH,D,T=6.5,8.7,1.1,.42
     for s in(-1,1):
@@ -148,7 +149,7 @@ if which=='s3':
     for x0,wd in((-.9,.7),(.1,.25)):
         q=quad([(x0-1.6,-D+.1,.9),(x0-1.6+wd,-D+.1,.9),(x0+1.45+wd,-D+.1,b),(x0+1.45,-D+.1,b)],sk); q.visible_shadow=False
     # hammer
-    yel=mat('#ffc800',.4); blk=mat(K,.4); st=mat('#d8d8d8',.22,metal=1)
+    yel=mat('#ff1f1f',.4); blk=mat(K,.4); st=mat('#d8d8d8',.22,metal=1)
     hx=4.35
     box(.2,.5,.2,st,(hx,-.25,2.35),bev=.04)
     H=bpy.data.objects.new('H',None); C.objects.link(H)
@@ -207,7 +208,7 @@ if which=='s4':
 
 if which=='s5':
     world(.62)
-    pm=mat('#ff6a00',.9)
+    pm=mat('#d3d6d5',.95)
     # cyc
     prof=[(-40,0)]+[(6-2+2*math.sin(math.radians(a)),2-2*math.cos(math.radians(a))) for a in range(0,91,6)]+[(6,60)]
     v=[];f=[]
@@ -229,9 +230,9 @@ if which=='s5':
     A.append(quad([(-1.1,-.83,2.76),(1.1,-.83,2.76),(1.1,-.83,3.28),(-1.1,-.83,3.28)],mat(img=WORK+'/s5s.png',rough=.6)))
     r=random.Random(2)
     for i in range(5):
-        h=r.uniform(.28,.5); A.append(box(.3,.3,h,[ye,wh,gr,ye,wh][i],(-.95+.47*i,-.45,1.16+h/2),(0,0,r.uniform(-.3,.3)),bev=.04))
+        h=r.uniform(.28,.5); A.append(box(.3,.3,h,[ye,wh,ye,ye,wh][i],(-.95+.47*i,-.45,1.16+h/2),(0,0,r.uniform(-.3,.3)),bev=.04))
     for i in range(6):
-        h=r.uniform(.3,.5); A.append(box(.28,.2,h,[wh,ye,gr,wh,ye,gr][i],(-.95+.38*i,.6,1.75+h/2),bev=.03))
+        h=r.uniform(.3,.5); A.append(box(.28,.2,h,[wh,ye,wh,wh,ye,wh][i],(-.95+.38*i,.6,1.75+h/2),bev=.03))
     A.append(box(2.3,.3,.05,wh,(0,.6,1.72),bev=0))
     for o in A:o.parent=e
     # skyscraper shadow caster (shadow rays only)

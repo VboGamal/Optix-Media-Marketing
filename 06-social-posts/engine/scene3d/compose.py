@@ -21,16 +21,16 @@ p{position:absolute;font-weight:700;font-size:38px;line-height:1.45}
 .n{font-family:P;direction:ltr;unicode-bidi:isolate}
 """
 POSTS = [
- ("2027-01-03-clean-page", "s1", "Rubik-Black", "logo-black.png", True, """
+ ("2027-01-03-clean-page", "s1", "Rubik-Black", "logo-dark.png", False, """
   <h1 style="right:72px;top:446px;font-size:146px;line-height:1.12;color:#fff">ابدأ السنة<br>بصفحة<br>نضيفة</h1>
   <p style="right:72px;bottom:72px;color:#fff;width:520px">امسح دول من صفحتك قبل أول بوست في 2027</p>
   <span class="cta" style="left:72px;bottom:78px;background:#fff;color:#0a0a0a">احفظ البوست وابدأ</span>"""),
- ("2026-12-27-wrong-post", "s2", "Alexandria-Black", "logo-black.png", False, """
+ ("2026-12-27-wrong-post", "s2", "Alexandria-Black", "logo-light.png", False, """
   <h1 style="right:72px;top:160px;font-size:136px;line-height:1.32;color:#0a0a0a">البوست ده<br>غلطة</h1>
   <p style="right:72px;top:528px;color:#0a0a0a;width:640px">كان لازم يبقى كاروسيل. على انستجرام بيجيب <span class="n">3.4x</span> تفاعل الصورة الواحدة.</p>
   <p class="src" style="left:72px;bottom:92px;color:#0a0a0a">المصدر: تقرير <span class="n" style="font-size:22px">Metricool 2027</span></p>
   <span class="cta" style="right:72px;bottom:72px;background:#0a0a0a;color:#fff">ابعته للي بيصمملك</span>"""),
- ("2026-12-29-bad-comment", "s3", "Cairo-Black", "logo-black.png", True, """
+ ("2026-12-29-bad-comment", "s3", "Cairo-Black", "logo-dark.png", False, """
   <h1 style="right:72px;bottom:64px;font-size:60px;line-height:1.3;color:#fff">رد جاهز.<br>انسخه قبل ما تحتاجه</h1>
   <span class="cta" style="left:72px;bottom:84px;background:#fff;color:#0a0a0a">احفظ البوست</span>"""),
  ("2027-01-04-missing-pin", "s4", "Changa-ExtraBold", "logo-black.png", False, """
@@ -38,9 +38,9 @@ POSTS = [
   <p style="right:72px;bottom:72px;color:#0a0a0a;width:500px;font-size:34px;line-height:1.4">طلبات الاتجاهات من جوجل<br>زادت <span class="n">23%</span> في 2026
    <span class="src" style="display:block;margin-top:4px">المصدر: تقرير <span class="n" style="font-size:22px">Metricool 2027</span></span></p>
   <span class="cta" style="left:72px;bottom:96px;background:#0a0a0a;color:#fff">ضيف محلك ببلاش</span>"""),
- ("2027-01-05-big-shadow", "s5", "BalooBhaijaan2-ExtraBold", "logo-black.png", False, """
-  <h1 style="right:72px;top:196px;font-size:136px;line-height:1.02;color:#0a0a0a">مشروعك<br>صغير؟<br><span style="color:#fff">خلّيه يبان<br>كبير</span></h1>
-  <p style="right:72px;top:800px;color:#0a0a0a;width:400px;font-size:40px">نفس اللوجو<br>نفس الألوان<br>نفس طريقة الرد<br>في كل مكان</p>
+ ("2027-01-05-big-shadow", "s5", "BalooBhaijaan2-ExtraBold", "logo-light.png", False, """
+  <h1 style="right:72px;top:196px;font-size:136px;line-height:1.02;color:#0a0a0a">مشروعك<br>صغير؟<br>خلّيه يبان<br><span style="display:inline-block;background:#00bf63;padding:0 26px;margin-right:-26px;border-radius:14px;line-height:1.12;margin-top:14px">كبير</span></h1>
+  <p style="right:72px;top:836px;color:#0a0a0a;width:400px;font-size:40px">نفس اللوجو<br>نفس الألوان<br>نفس طريقة الرد<br>في كل مكان</p>
   <span class="cta" style="right:72px;bottom:72px;background:#0a0a0a;color:#fff">اكتب «صفحتي» في كومنت</span>"""),
 ]
 for pid, scene, font, logo, white, body in POSTS:
