@@ -1,6 +1,6 @@
 # 3D scene posters
 
-Used for the week of 3 January 2027: one visual metaphor per post, built as a 3D scene and rendered with Blender, with the text added on top.
+Used for five posts between 27 December 2026 and 5 January 2027: one visual metaphor per post, built as a 3D scene and rendered with Blender, with the text added on top.
 
 | Scene | Post | Idea |
 | :-- | :-- | :-- |

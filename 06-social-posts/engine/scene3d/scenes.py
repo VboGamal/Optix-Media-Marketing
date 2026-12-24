@@ -207,7 +207,7 @@ if which=='s4':
 
 if which=='s5':
     world(.62)
-    pk='#ff2f8e'; pm=mat(pk,.9)
+    pm=mat('#ff6a00',.9)
     # cyc
     prof=[(-40,0)]+[(6-2+2*math.sin(math.radians(a)),2-2*math.cos(math.radians(a))) for a in range(0,91,6)]+[(6,60)]
     v=[];f=[]

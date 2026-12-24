@@ -28,7 +28,7 @@ Goal: every post looks new, so followers never get used to one fixed look, but e
 - Colors: #00bf63, #0a0a0a, #ffffff and their opacity tints, plus Optix navy #1d2588 (`theme: "navy"`)
   to break the pattern now and then (about one post a week). Green text never sits on white
   (on white, green is a fill under black text). On navy, text is white and the accent is green.
-- Break the rhythm (Ahmad, 24 Dec 2026): regularly use blue or one loud, striking color (yellow, red, pink...) as the
+- Break the rhythm (Ahmad, 24 Dec 2026): regularly use blue or one loud, striking color (yellow, red, orange...; never pink) as the
   background so the post stops the scroll. One loud color per post, different from the posts next to it. Keep the logo
   one-color on these backgrounds (all black or all white), and keep Optix green somewhere in the scene.
 - Fonts: Tajawal (Arabic) and Poppins (numbers and Latin) by default. To break the pattern you may use the
