@@ -28,6 +28,9 @@ Goal: every post looks new, so followers never get used to one fixed look, but e
 - Colors: #00bf63, #0a0a0a, #ffffff and their opacity tints, plus Optix navy #1d2588 (`theme: "navy"`)
   to break the pattern now and then (about one post a week). Green text never sits on white
   (on white, green is a fill under black text). On navy, text is white and the accent is green.
+- Break the rhythm without turning the page into a circus (Ahmad, 24 Dec 2026): backgrounds stay in the Optix palette
+  (white, black, green, navy). A loud color (yellow, red, orange) is allowed on one element only, as the eye-hook, and not
+  as a full background. Never use pink. Check a new post next to its neighbors in the feed before queueing it.
 - Fonts: Tajawal (Arabic) and Poppins (numbers and Latin) by default. To break the pattern you may use the
   reference's own font (Ahmad, 19 Dec 2026), or the closest free one (Google Fonts, OFL) when it is paid or
   unknown. Put the .ttf and its license in `engine/assets/fonts/` and set `font_head` / `font_latin` in
@@ -35,6 +38,8 @@ Goal: every post looks new, so followers never get used to one fixed look, but e
 - Logo top-left at 64px high.
 - One accent word per post, one eye-hook (an odd-one-out element), clear reading path:
   kicker → headline → visual → CTA.
+
+- For a one-off visual metaphor, build a 3D scene: see `engine/scene3d/`.
 
 ## 4. Tied to the positioning
 - Reader: an Egyptian small-business or startup owner, written in Egyptian Arabic, frank and light.
