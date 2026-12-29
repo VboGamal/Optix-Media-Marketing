@@ -4,15 +4,17 @@
 
 **إضافة الساوند في انستجرام:** اختار الـ 7 صور > التالي > إضافة موسيقى (Add music) > اكتب اسم الأغنية. الساوند بيتضاف قبل النشر.
 **إضافة الساوند في تيك توك:** + > ارفع الـ 7 صور كفوتو بوست > إضافة صوت (Add sound) فوق > اكتب الاسم.
+بعد ما تختار الأغنية حرّك شريط الصوت لحد ثانية البداية المكتوبة.
 لو الحساب Business والأغنية مش ظاهرة، استخدم البديل.
+الجدول الأساسي في شيت Optix Content Queue، الصفوف 25 لـ 32: الأغنية في عمود U، والبداية V، والنهاية W، والبديل X. ميوز ما بينزّلش الصفوف دي لوحده، بيبعتلك مسودة تيك توك أو تذكير بعد ما تخلي الحالة Approved.
 الصور المقصوصة في الكاروسيلين دول معمولة بالذكاء الاصطناعي: فعّل لابل AI وانت بتنزّل.
 
 ## 1) مرتجعات 2026: `returns-2026`
 
 | | الساوند | البديل |
 |---|---|---|
-| انستجرام | **Mrs Magic (Strings Version)**, Strawberry Guy | نفس فكرة الهدوء: أي مقطع Strings أو Piano من المكتبة المتاحة لحسابك |
-| تيك توك | **Mrs Magic (Strings Version)**, Strawberry Guy | [Sugar Rush, Leviny](https://www.tiktok.com/music/sugar-rush-7563718862728349712) (متعلّم إنه مسموح لحسابات Business) |
+| انستجرام | **Mrs Magic (Strings Version)**, Strawberry Guy، من 0:08 لـ 0:38 | نفس فكرة الهدوء: أي مقطع Strings أو Piano من المكتبة المتاحة لحسابك |
+| تيك توك | **Mrs Magic (Strings Version)**, Strawberry Guy، من 0:08 لـ 0:38 | [Sugar Rush, Leviny](https://www.tiktok.com/music/sugar-rush-7563718862728349712) (متعلّم إنه مسموح لحسابات Business) |
 
 ### كابشن انستجرام
 في حاجات في صفحتك مكانها السنة اللي فاتت 🧾
@@ -38,8 +40,8 @@
 
 | | الساوند | البديل |
 |---|---|---|
-| انستجرام | **رمضان جانا**, محمد عبد المطلب | أي مقطع عود أو قانون من غير كلام من المكتبة المتاحة لحسابك |
-| تيك توك | **رمضان جانا**, محمد عبد المطلب | [A Million Words, Zoltron](https://www.tiktok.com/music/a-million-words-7305429098800220161) (متعلّم إنه مسموح لحسابات Business) |
+| انستجرام | **رمضان جانا**, محمد عبد المطلب، من 0:25 لـ 0:55 (اسمعها الأول) | أي مقطع عود أو قانون من غير كلام من المكتبة المتاحة لحسابك |
+| تيك توك | **رمضان جانا**, محمد عبد المطلب، من 0:25 لـ 0:55 (اسمعها الأول) | [A Million Words, Zoltron](https://www.tiktok.com/music/a-million-words-7305429098800220161) (متعلّم إنه مسموح لحسابات Business) |
 
 ### كابشن انستجرام
 رمضان بعد شهر 🌙 وانت لسه بتقول بدري؟
@@ -67,14 +69,16 @@
 
 مفيش حاجة نزلت على تيك توك لسه، فالكاروسيلز القديمة جديدة هناك. كابشن القديم في ملف CAPTIONS بتاع كل كاروسيل.
 
-| اليوم | الكاروسيل | الساوند | بديل Business |
-|---|---|---|---|
-| الخميس 31 ديسمبر | مرتجعات 2026 | Mrs Magic (Strings Version), Strawberry Guy | Sugar Rush, Leviny |
-| السبت 2 يناير | صوّر منتجك بموبايلك | Vogue, Madonna | Sugar Rush, Leviny |
-| الاتنين 4 يناير | 4 ردود على «بكام؟» | Mambo No. 5, Lou Bega | Sugar Rush, Leviny |
-| الأربع 6 يناير | 5 هوكات جاهزة | Drop It Like It's Hot x Stayin' Alive (ALTÉGO Mix) | A Million Words, Zoltron |
-| الجمعة 8 يناير | رمضان بعد شهر | رمضان جانا, محمد عبد المطلب | A Million Words, Zoltron |
-| الأحد 10 يناير | 5 مطبات قبل الأوردر | Grand Theft Auto: San Andreas Theme | Sugar Rush, Leviny |
+| اليوم | الكاروسيل | الساوند | من | لـ | بديل Business |
+|---|---|---|---|---|---|
+| الخميس 31 ديسمبر | مرتجعات 2026 | Mrs Magic (Strings Version), Strawberry Guy | 0:08 | 0:38 | Sugar Rush, Leviny (0:00 لـ 0:15) |
+| السبت 2 يناير | صوّر منتجك بموبايلك | Vogue (Single Version), Madonna | 0:22 | 0:52 | Sugar Rush, Leviny (0:00 لـ 0:15) |
+| الاتنين 4 يناير | 4 ردود على «بكام؟» | Mambo No. 5, Lou Bega | 0:48 | 1:11 | Sugar Rush, Leviny (0:00 لـ 0:15) |
+| الأربع 6 يناير | 5 هوكات جاهزة | Boom Clap, Charli xcx | 0:33 | 0:55 | A Million Words, Zoltron (0:00 لـ 0:30) |
+| الجمعة 8 يناير | رمضان بعد شهر | رمضان جانا, محمد عبد المطلب | 0:25 (اسمعها) | 0:55 | A Million Words, Zoltron (0:00 لـ 0:30) |
+| الأحد 10 يناير | 5 مطبات قبل الأوردر | Theme From San Andreas, Michael Hunter | 0:00 (اسمعها) | 0:30 | Sugar Rush, Leviny (0:00 لـ 0:15) |
+
+«اسمعها» يعني الثواني تقديرية: نسخ الأغنية بتختلف في البداية، فاتأكد بودنك قبل النشر.
 
 ## مصادر الاختيار (29 ديسمبر 2026)
 - تريند «Things I'm leaving behind in 2026» والساوند بتاعه: https://newengen.com/insights/instagram-trends/
@@ -82,3 +86,4 @@
 - الأغاني المنتشرة في الريلز: https://upcomingsounds.com/blog/en-us/trending-reels-audio-this-week-december-2026
 - Mambo No. 5 على تيك توك: https://www.kodanote.com/blog/trending-tiktok-songs-december-2026
 - موعد رمضان الفلكي: https://www.egypttelegraph.com/article/282708/
+- توقيت كلمات Mrs Magic و Vogue و Mambo No. 5 و Boom Clap: https://lrclib.net
